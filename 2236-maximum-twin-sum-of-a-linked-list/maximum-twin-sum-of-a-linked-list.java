@@ -33,7 +33,7 @@ class Solution {
         int maxSum = 0;
 
         while (prev != null) {
-            sum = 0;
+
             sum = temp.val + prev.val;
             maxSum = Math.max(sum, maxSum);
             prev = prev.next;
