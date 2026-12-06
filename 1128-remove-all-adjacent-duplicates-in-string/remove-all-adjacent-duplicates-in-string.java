@@ -1,20 +1,24 @@
 class Solution {
     public String removeDuplicates(String s) {
-        int n = s.length();
-        StringBuilder sb = new StringBuilder("");
-        //sb.append(s.charAt(0));
-        for(int i=0; i<n; i++){
+        Stack<Character> st = new Stack<>();
+        int top = -1;
+
+        for(int i=0; i<s.length(); i++){
             char ch = s.charAt(i);
-            int len = sb.length();
 
-            if(len > 0 && ch == sb.charAt(len-1)){
-                sb.deleteCharAt(len-1);
-            }
-            else{
-                sb.append(ch);
-            }
+             if(!st.empty() && st.peek() == ch){
+                st.pop();
+             }
+             else{
+                st.push(ch);
+                top = 0;
+             }
         }
-        return new String(sb);
+        StringBuilder sb = new StringBuilder();
 
+        while(!st.empty()){
+            sb.append(st.pop());
+        }
+    return sb.reverse().toString();
     }
 }
