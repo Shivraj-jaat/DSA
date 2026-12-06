@@ -1,20 +1,18 @@
 class Solution {
-    public int isMin(int i, int n, int[] prices){
-        int min = prices[i-1];
-        for(int p=i; p<n; p++){
-            if(min >= prices[p]){
-                return prices[p];
-            }
-        }
-        return 0;
-    }
     public int[] finalPrices(int[] prices) {
         int n = prices.length;
         int[] ans = new int[n];
+        Stack<Integer> st = new Stack<>();
 
-        for(int i=0; i<n; i++){
-            int min = isMin(i+1, n, prices);
-            ans[i] = prices[i] - min;
+        for(int i = n-1; i >= 0; i--){
+            while(!st.empty() && st.peek() > prices[i]){
+                st.pop();
+            }
+            if(st.empty()) ans[i] = prices[i];
+            else{
+                ans[i] = prices[i] - st.peek();
+            }
+            st.push(prices[i]);
         }
         return ans;
     }
