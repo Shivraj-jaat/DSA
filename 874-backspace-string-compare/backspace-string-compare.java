@@ -1,44 +1,39 @@
 class Solution {
-public String remove(String s){
-    int n = s.length();
-    StringBuilder sb = new StringBuilder("");
-  
-
-    for(int i=0; i<n; i++){
-       char ch = s.charAt(i);
-      if(ch == '#'){
-        int len = sb.length();
-        if(len > 0)  sb.deleteCharAt(len-1);
-     }
-      else{
-          sb.append(ch);
-      }
-    }
-    return new String(sb);
-}
-
     public boolean backspaceCompare(String s, String t) {
-        String sb = remove(s);
-        // sb.reverse();
-        String sf = remove(t);
-        // sf.reverse();
+       Stack<Character> st1 = new Stack<>();
+       Stack<Character> st2 = new Stack<>();
 
-        
-        // int n = Math.min(sb.length(), sf.length());
-        // boolean isAns = true;
+       for(int i=0; i<s.length(); i++){
+        if(!st1.empty() && s.charAt(i)=='#'){
+            st1.pop();
+        }
+        else if(st1.empty() && s.charAt(i)=='#'){
+            continue;
+        }
+        else{
+            st1.push(s.charAt(i));
+        }
+       }
 
-        // for(int i=0; i<n; i++){
-        //     char ch1 = sb.charAt(i);
-        //     char ch2 = sf.charAt(i);
+         for(int i=0; i<t.length(); i++){
+        if(!st2.empty() && t.charAt(i)=='#'){
+            st2.pop();
+        }
+         else if(st2.empty() && t.charAt(i)=='#'){
+            continue;
+        }
+        else{
+            st2.push(t.charAt(i));
+        }
+       }
 
-        //     if( ch1 != ch2){
-        //         isAns = false;
-        //     }
-        // }
-        // return isAns;
+       while(!st1.empty() && !st2.empty()){
+            if(st1.pop() != st2.pop()) return false;
+       }
 
-        if(sb.equals(sf)) return true;
-        return false;
-     
+       if(!st1.empty() || !st2.empty()){
+           return false;
+       }
+return true;
     }
 }
