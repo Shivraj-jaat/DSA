@@ -13,8 +13,8 @@ class Solution {
                  map.put(nums2[i], map.getOrDefault(nums2[i], 0)-1);
 
                    if(map.get(nums2[i]) == 0){
-                map.remove(nums2[i]);
-            }
+                     map.remove(nums2[i]);
+                 }
             }
           
         }
