@@ -1,21 +1,14 @@
 class Solution {
     public boolean containsDuplicate(int[] nums) {
-        Arrays.sort(nums);
-
-        int i = 0;
-        int j = i+1;
         int n = nums.length;
+        HashMap<Integer, Integer> map = new HashMap<>();
 
-         while(j<n){
-            if(nums[i] == nums[j]){
-              return true;
+        for(int i=0; i<n; i++){
+            if(!map.containsKey(nums[i])){
+                map.put(nums[i], 1);
             }
-            else{
-                i++;
-                j++;
-            }
-         }
-        
-        return false;
+            else return true;
+        }
+    return false;
     }
 }
