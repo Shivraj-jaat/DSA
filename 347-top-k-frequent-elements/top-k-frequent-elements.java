@@ -7,21 +7,15 @@ class Solution {
             map.put(nums[i], map.getOrDefault(nums[i], 0)+1);
         }
 
-        int num = 0;
-        int idx = 0;
+        List<Integer> list = new ArrayList<>(map.keySet());
 
-        while(k > 0){
-            int max = Integer.MIN_VALUE;
-            for(int key: map.keySet()){
-                if(map.get(key) > max){
-                    max = map.get(key);
-                    num = key;
-                }
-            }
-            ans[idx++] = num;
-            map.remove(num);
-            k--;
+        Collections.sort(list, (a, b) -> map.get(b) - map.get(a));
+
+        for(int i=0; i<k; i++){
+            ans[i] = list.get(i);
         }
-        return ans;
+
+return ans;
+       
     }
 }
