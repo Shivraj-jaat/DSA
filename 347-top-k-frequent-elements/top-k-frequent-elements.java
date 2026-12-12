@@ -8,12 +8,10 @@ class Solution {
         }
         
         int[] ans = new int[k];
-         int idx = 0;
         
-        while(k > 0){
-            
-           
-            
+        int idx = 0;
+        
+        while(k > 0){ 
             int maxFre = 0;
             int maxEle = 0;
             
@@ -22,10 +20,9 @@ class Solution {
                     maxFre = map.get(key);
                     maxEle = key;
                 }
-                
-                else if(maxFre == map.get(key)){
-                    maxEle = Math.max(maxEle , key);
-                }
+                // else if(maxFre == map.get(key)){
+                //     maxEle = Math.max(maxEle , key);
+                // }
             }
             
             ans[idx] = maxEle;
