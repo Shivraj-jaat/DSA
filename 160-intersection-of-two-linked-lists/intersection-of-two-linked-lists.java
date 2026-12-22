@@ -15,20 +15,19 @@ public class Solution {
         ListNode tempB = headB;
 
         while(tempA != tempB){
-
             if(tempA == null){
                 tempA = headB;
             }
             else{
                 tempA = tempA.next;
             }
-            if(tempB == null){
+             if(tempB == null){
                 tempB = headA;
             }
             else{
-          tempB = tempB.next;
+                tempB = tempB.next;
+            }
         }
-     }
         return tempA;
     }
 }
