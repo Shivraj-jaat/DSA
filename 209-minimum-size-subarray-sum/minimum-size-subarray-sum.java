@@ -13,15 +13,15 @@ class Solution {
                 j++;
              }
             else if(sum >= target){
-                while(sum > target){
+                while(sum >= target){
                     minLength = Math.min(minLength, j-i+1);
                     sum -= nums[i];
                     i++;
                 }
 
-                if(sum == target){
-                    minLength = Math.min(minLength, j-i+1);
-                }
+                // if(sum == target){
+                //     minLength = Math.min(minLength, j-i+1);
+                // }
                 j++;
             }
         }
