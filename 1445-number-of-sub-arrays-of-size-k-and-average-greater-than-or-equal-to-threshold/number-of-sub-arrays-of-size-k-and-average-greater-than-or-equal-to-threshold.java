@@ -4,18 +4,17 @@ class Solution {
         int i = 0;
         int j = 0;
         int sum = 0;
-        double avg = 0;
         int count = 0;
 
         while(j < n){
             sum += arr[j];
-            if(j-i+1 < k){
+
+            if(j - i + 1 < k){
                 j++;
-            } else{
-                avg = sum/k;
-                if(avg >= threshold){
-                     count++;
-                }
+            }
+            else{
+                int avg = sum/k;
+                if(avg >= threshold) count++;
                 sum -= arr[i];
                 i++;
                 j++;
