@@ -3,31 +3,30 @@ class Solution {
         int n = s.length();
         int i = 0;
         int j = 0;
-        HashSet<String> set = new HashSet<>();
-        HashSet<String> set1 = new HashSet<>();
-        ArrayList<String> list = new ArrayList<>();
+        List<String> list = new ArrayList<>();
+        HashMap<String, Integer> map = new HashMap<>();
+        StringBuilder sb = new StringBuilder();
 
         while(j < n){
-            int count = 0;
             char ch = s.charAt(j);
+            sb.append(ch);
+
             if(j-i+1 < 10){
                 j++;
             }
             else{
-                
-                String s1 = s.substring(i, j+1);
-                if(!set.contains(s1)){
-                   set.add(s1);
-                }
-                else{
-                    set1.add(s1);
-                }
-              
-              
+                map.put(sb.toString(), map.getOrDefault(sb.toString(), 0)+1);
+                sb.deleteCharAt(0);
                 i++;
                 j++;
             }
         }
-        return new ArrayList<>(set1);
+
+        for(String key : map.keySet()){
+            if(map.get(key)>1){
+                list.add(key);
+            }
+        }
+        return list;
     }
 }
