@@ -1,19 +1,22 @@
 class Solution {
     public int findLHS(int[] nums) {
         int n = nums.length;
-        HashMap<Integer, Integer> map = new HashMap<>();
-        int maxi = 0;
+        int i = 0;
+        int j = 0;
+        Arrays.sort(nums);
+        int count = 0;
 
-        for(int i=0; i<n; i++){
-            map.put(nums[i], map.getOrDefault(nums[i], 0)+1);
-        }
+        while(j < n){
+            int diff = nums[j] - nums[i];
 
-        for(int key : map.keySet()){
-            if(map.containsKey(key+1)){
-                int ans = map.get(key) + map.get(key+1);
-                maxi = Math.max(maxi, ans);
+            if(diff <= 1){
+                if(diff == 1) count = Math.max(count, j-i+1);
+                j++;
+            }
+            else{
+                i++;
             }
         }
-        return maxi;
+        return count;
     }
 }
